@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Gek Cantik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fdf2f8; /* Pink pastel background */
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Container untuk transisi halaman */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Animasi Bunga Jatuh */
+        .falling-flower {
+            position: fixed;
+            top: -50px;
+            z-index: 10;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Animasi Efek Mengetik */
+        #typewriter-text {
+            min-height: 200px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: #ec4899;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Modal Custom */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 80%;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Bunga Spesial (Akhir) */
+        .special-flower {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            display: none; /* Sembunyi sampai akhir */
+            margin-top: 30px;
+            filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.2));
+            z-index: 20;
+            position: relative;
+        }
+
+        .special-flower:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .special-flower.bloom {
+            transform: scale(1.5);
+            opacity: 0;
+            transition: all 1s ease-in-out;
+        }
+
+        /* Dekorasi Tumbuh (Bawah) */
+        .growing-flowers {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            display: none;
+            justify-content: space-around;
+            align-items: flex-end;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .growing-flower {
+            font-size: 2rem;
+            transform-origin: bottom center;
+            transform: scale(0);
+            animation: growUp 2s ease-out forwards;
+        }
+
+        @keyframes growUp {
+            to { transform: scale(1); }
+        }
+
+        /* Styling Tombol */
+        .btn {
+            transition: all 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Halaman 1: Sapaan Awal -->
+    <div id="page1" class="page active">
+        <h1 class="title-font text-4xl md:text-5xl text-pink-600 mb-6 font-bold leading-tight drop-shadow-md">
+            Hai Gek Cantik Manis Lucu Lucu... 🌸
+        </h1>
+        <p class="text-xl text-gray-700 mb-8 font-semibold">Gimana Kabarnya cayang..??</p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+            <button onclick="lanjutKeCerita()" class="btn bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-full shadow-lg text-lg">
+                Baik Sayangku ❤️
+            </button>
+            <button onclick="tampilModal('modal-salah')" class="btn bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-6 rounded-full shadow-md text-lg">
+                Ngak ☹️
+            </button>
+        </div>
+    </div>
+
+    <!-- Halaman 2: Animasi Mengetik dan Bunga -->
+    <div id="page2" class="page">
+        <div class="bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-2xl shadow-xl border border-pink-100 w-full relative z-10">
+            <h2 class="title-font text-3xl text-pink-500 mb-4 border-b-2 border-pink-200 pb-2">Teruntuk Gek Ayu Citra Mucica...</h2>
+            
+            <div id="typewriter-container">
+                <span id="typewriter-text"></span><span class="cursor" id="cursor"></span>
+            </div>
+
+            <!-- Tombol Pilihan Jadian (Awalnya Sembunyi) -->
+            <div id="pilihan-jadian" class="hidden flex-col sm:flex-row gap-4 mt-6 justify-center">
+                <button onclick="lanjutKetik()" class="btn bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full shadow-md">
+                    Mau banget ndra 😘
+                </button>
+                <button onclick="tampilModal('modal-ragu')" class="btn bg-pink-100 hover:bg-pink-200 text-pink-800 font-bold py-2 px-6 rounded-full shadow-md border border-pink-300">
+                    Emm gimana ya... 🤔
+                </button>
+            </div>
+        </div>
+
+        <!-- Bunga Mekar Spesial di akhir cerita -->
+        <div id="special-flower" class="special-flower" onclick="mekarDanPergi()" title="Klik Aku Sayang!">
+            🌺
+            <p class="text-sm font-sans mt-2 text-pink-600 font-bold animate-pulse text-center">Klik Bunganya Gek!</p>
+        </div>
+    </div>
+
+    <!-- Container Bunga Tumbuh di Bawah -->
+    <div id="growing-flowers-container" class="growing-flowers"></div>
+
+    <!-- Modal Salah Pilih Kabar -->
+    <div id="modal-salah" class="modal">
+        <div class="modal-content border-4 border-pink-300">
+            <h3 class="title-font text-2xl text-pink-600 mb-2">Iihh kok gitu... 🥺</h3>
+            <p class="text-gray-700 mb-4">Pilihan tombol mu salah sayang, masa ngak baik sih?<br>Coba klik yang "Baik Sayangku" yaa! 💕</p>
+            <button onclick="tutupModal('modal-salah')" class="bg-pink-500 text-white py-2 px-6 rounded-full font-bold">Oke deh</button>
+        </div>
+    </div>
+
+    <!-- Modal Ragu Jadian -->
+    <div id="modal-ragu" class="modal">
+        <div class="modal-content border-4 border-pink-300">
+            <h3 class="title-font text-2xl text-pink-600 mb-2">Ayoo dong Gek... 🥺</h3>
+            <p class="text-gray-700 mb-4">Gek mau kan jadi pacar aku? Jangan ragu-ragu yaa, klik mau ajaa hehehe 💕</p>
+            <button onclick="tutupModal('modal-ragu'); lanjutKetik();" class="bg-pink-500 text-white py-2 px-6 rounded-full font-bold">Iya deh, Mau!</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Cerita ---
+        const textParts = [
+            `Gek aku indra, semoga gek ngak ngelupain aku.\n\nAku selalu gagal gek buat kamu, aku selalu ngecewain kamu gek. Alasan aku sibuk adalah hal yang ngak kamu suka kan gek..?\n\nGek, Aku minta maaf ya gek aku sebenarnya yang salah, ngak selau ada buat kamu, disaat kamu susah, dikala kamu sedih ngak ada temn cerita tertawa bersama walaupun haya lewat Video Call, atau Pesan Video.\n\nGek, kita bisa perbaiki kan hubungan kita?. Aku pengen serius ngajak kamu pacaran gek.. mau ngak kamu jadi pacar aku?`,
+            
+            `\n\ngek makasih ya, udah sabar sama aku, selalu perhatian buat aku, inget ngak waktu itu aku ngobrol sama kamu gek, aku tu ngak mau nikah selain sama kamu gek. Ingetkan janji aku kita bakalan nganten gek..?\n\ngek semoga melalui pesan yang kurang romantis ini bisa mengobati luka hati mu ya, aku akan menjadi indra yang kamu kenal gek, yang sering buat kamu ketawa terbahak bahak, nangis, bahkan jadiin temen curhat.\n\nmulai saat ini aku akan jadiin kamu prioritas gek, kita kuliah bareng bareng ya lulus bareng bareng.\n\ngek makasih ya udah baca pesan aku ini, aku harap hubungan kita bisa aku perbaiki. Maaf ya gek, maaf banget salam buat biang dan ajik ya.`
+        ];
+
+        let currentPart = 0;
+        let charIndex = 0;
+        let typingTimeout;
+        const typeContainer = document.getElementById('typewriter-text');
+        
+        // Kecepatan mengetik
+        const typingSpeed = 60; 
+
+        // --- Fungsi Kontrol Modal ---
+        function tampilModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function tutupModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // --- Fungsi Navigasi Halaman ---
+        function lanjutKeCerita() {
+            document.getElementById('page1').classList.remove('active');
+            
+            setTimeout(() => {
+                document.getElementById('page1').style.display = 'none';
+                let page2 = document.getElementById('page2');
+                page2.style.display = 'flex';
+                
+                setTimeout(() => {
+                    page2.classList.add('active');
+                    mulaiAnimasiBunga();
+                    typeWriter(); 
+                }, 100);
+            }, 1000); 
+        }
+
+        // --- Fungsi Efek Mengetik (Typewriter) ---
+        function typeWriter() {
+            if (charIndex < textParts[currentPart].length) {
+                let char = textParts[currentPart].charAt(charIndex);
+                
+                if (char === '\n') {
+                    typeContainer.innerHTML += '<br>';
+                } else {
+                    typeContainer.innerHTML += char;
+                }
+                
+                charIndex++;
+                
+                let randomSpeed = typingSpeed + (Math.random() * 30 - 15);
+                typingTimeout = setTimeout(typeWriter, randomSpeed);
+            } else {
+                if (currentPart === 0) {
+                    document.getElementById('pilihan-jadian').classList.remove('hidden');
+                    document.getElementById('pilihan-jadian').classList.add('flex');
+                    document.getElementById('cursor').style.display = 'none'; 
+                } else if (currentPart === 1) {
+                    document.getElementById('cursor').style.display = 'none';
+                    let specialFlower = document.getElementById('special-flower');
+                    specialFlower.style.display = 'block';
+                    setTimeout(() => { specialFlower.style.transform = 'scale(1)'; }, 100);
+                }
+            }
+        }
+
+        function lanjutKetik() {
+            document.getElementById('pilihan-jadian').classList.add('hidden');
+            document.getElementById('pilihan-jadian').classList.remove('flex');
+            
+            currentPart = 1;
+            charIndex = 0;
+            document.getElementById('cursor').style.display = 'inline-block';
+            
+            typeWriter();
+        }
+
+        // --- Animasi Bunga ---
+        const bungaEmoji = ['🌸', '🌺', '🌻', '🌼', '🌷'];
+
+        function mulaiAnimasiBunga() {
+            setInterval(buatBungaJatuh, 300);
+            document.getElementById('growing-flowers-container').style.display = 'flex';
+            buatBungaTumbuh();
+        }
+
+        function buatBungaJatuh() {
+            const flower = document.createElement('div');
+            flower.classList.add('falling-flower');
+            
+            flower.innerText = bungaEmoji[Math.floor(Math.random() * bungaEmoji.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            flower.style.fontSize = Math.random() * 1.5 + 0.8 + 'rem';
+            
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 7000);
+        }
+
+        function buatBungaTumbuh() {
+            const container = document.getElementById('growing-flowers-container');
+            const jumlahBunga = 10;
+            
+            for (let i = 0; i < jumlahBunga; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.classList.add('growing-flower');
+                    flower.innerText = bungaEmoji[Math.floor(Math.random() * bungaEmoji.length)];
+                    container.appendChild(flower);
+                }, i * 400); 
+            }
+        }
+
+        // --- Aksi Bunga Terakhir (Redirect WA) ---
+        function mekarDanPergi() {
+            const flower = document.getElementById('special-flower');
+            flower.classList.add('bloom');
+            
+            setTimeout(() => {
+                window.location.href = "https://wa.me/6285137756306";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
